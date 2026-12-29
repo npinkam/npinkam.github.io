@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Nantawat Pinkam, satellite schedulers</title>
+<meta name="description" content="A small satellite scheduler that runs in the page. Ask for a picture and see the plan change.">
+<link rel="icon" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nantawat Pinkam, satellite schedulers">
+<meta property="og:description" content="A small satellite scheduler that runs in the page. Ask for a picture and see the plan change.">
+<meta property="og:url" content="https://npinkam.github.io/">
+<meta property="og:image" content="https://npinkam.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="modulepreload" href="engine/land.js">
+<script type="module" src="page/main.js"></script>
+</head>
+<body>
+<header><b>Nantawat Pinkam</b><a href="#work">Work</a><a href="how.html">How it works</a><a href="https://github.com/npinkam">GitHub</a><a href="https://www.linkedin.com/in/nantawat-pinkam-48709467">LinkedIn</a></header>
+
+<main>
+<div id="stage">
+  <canvas id="globe" tabindex="0" role="application" aria-label="Globe with the satellite, the ground station and the requested pictures. Arrow keys turn it. Enter asks for a picture of the place in the middle."></canvas>
+  <div id="labels"></div>
+  <div id="title">
+    <h1>I write satellite(s) schedulers.</h1>
+    <p>This one is running now. Tap the Earth to ask for a picture. Switch a station pass off in the chart, and it makes a new plan.</p>
+  </div>
+  <div id="ask" role="dialog" aria-label="Ask for a picture" hidden>
+    <p></p>
+    <button data-priority="1" class="go">Urgent</button><button data-priority="3">Can wait</button><button>Cancel</button>
+  </div>
+  <div id="commands" hidden><button>Close</button><h2></h2><p></p><table></table></div>
+</div>
+
+<div id="plan">
+  <div class="bar"><span><button id="play">Pause</button><button id="twice" aria-label="Double speed" aria-pressed="false">2x</button></span><output id="clock"></output><p id="said" aria-live="polite"></p></div>
+  <div id="chart"><div id="names"></div><div id="lanes"><svg role="img" aria-label="The satellite’s plan: station passes, uplinks, captures, downlinks, deletions, memory and battery"></svg></div></div>
+  <div id="overview"><input id="scrub" type="range" min="0" max="172800" step="60" aria-label="Time in the 48 hour plan"><svg aria-hidden="true"></svg></div>
+  <a href="how.html">How it works</a>
+</div>
+
+<section id="about" class="cards"><h2>About me</h2>
+  <p>I’m a Thai software engineer at a small satellite company in Tokyo. Since 2022 I’ve mostly worked on scheduling. You send a coordinate, and a picture comes back from space. That still feels a bit like magic to me.</p>
+  <p>Before that I worked on a factory simulator, and before that I did a PhD in robotics. Outside work I trek, play games, and try to make Thai food taste right with whatever Japanese supermarkets sell. I’ve climbed Mount Fuji three times and Hakusan twice.</p></section>
+<section id="work" class="cards"><h2>Work</h2>
+  <div>
+    <article>
+      <h3>Satellite schedulers</h3>
+      <p>They plan the captures, downlinks and deletions for Earth observation satellites. Downlink, deletion and memory tracking depend on each other, so you can’t ship it halfway. The newest one plans thousands of requests in a few seconds.</p>
+      <small>C++, Python, PostgreSQL</small>
+      <small>2024 to 2026</small>
+    </article>
+    <article>
+      <h3>Satellite capture API</h3>
+      <p>Earth observation satellites usually photograph the ground. This API points one at another object in orbit.</p>
+      <small>Python, PostgreSQL</small>
+      <small>2022 to 2026</small>
+    </article>
+    <article>
+      <h3>Battery model</h3>
+      <p>Satellite batteries get weaker with age, and this predicts how.</p>
+      <small>Python</small>
+      <small>2026</small>
+    </article>
+    <article>
+      <h3>Node-RED web app</h3>
+      <p>A web app for a factory simulator. Each user builds their own back end in Node-RED, with custom nodes written in JavaScript.</p>
+      <small>JavaScript, Node-RED</small>
+      <small>2020 to 2022</small>
+    </article>
+  </div></section>
+<section id="education" class="cards"><h2>Education</h2>
+  <div>
+    <article>
+      <h3>PhD in Robotics</h3>
+      <p>My thesis is about robots that search a building for radioactive material. The algorithms pick where to measure next and which areas to skip. I tested them in simulation.</p>
+      <small>Japan Advanced Institute of Science and Technology, 2015 to 2020, MEXT Scholarship</small>
+      <a href="https://jaist.repo.nii.ac.jp/records/2004481">Read the thesis</a>
+    </article>
+    <article>
+      <h3>Master of Science in Robotics</h3>
+      <p>Also robots and radiation, but this time several robots map the sources together, in simulation, from noisy measurements.</p>
+      <small>Japan Advanced Institute of Science and Technology, 2013 to 2015, MEXT Scholarship and Best Student Award</small>
+    </article>
+    <article>
+      <h3>Bachelor in Electronics and Communication Engineering</h3>
+      <p>I made a wireless shoe with pressure and motion sensors that knows which part of a step your foot is in. It got 96% right, but only one person tried it, on a treadmill.</p>
+      <small>Sirindhorn International Institute of Technology, Thammasat University, 2009 to 2013, first class honors</small>
+      <a href="https://li01.tci-thaijo.org/index.php/anres/article/view/243160">Read the paper</a>
+    </article>
+  </div></section>
+</main>
+<footer><p>You can find me on <a href="https://github.com/npinkam">GitHub</a> and <a href="https://www.linkedin.com/in/nantawat-pinkam-48709467">LinkedIn</a>.</p>The satellite, station and commands on this page are made up. <a href="engine/scheduler.js">The scheduler</a> is about 170 lines of plain JavaScript.</footer>
+</body>
+</html>

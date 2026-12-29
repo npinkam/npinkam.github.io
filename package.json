@@ -1,0 +1,16 @@
+{
+  "name": "npinkam.github.io",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "esbuild --servedir=. --serve=127.0.0.1:4173",
+    "test": "node --test test/*.test.js",
+    "vendor": "esbuild vendor/three.entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=vendor/three.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "satellite.js": "7.2.0",
+    "three": "0.188.0"
+  }
+}

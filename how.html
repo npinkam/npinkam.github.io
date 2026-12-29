@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>How it works, Nantawat Pinkam</title>
+<meta name="description" content="Step through a small satellite scheduler, beside the code that runs.">
+<link rel="icon" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How a satellite scheduler decides">
+<meta property="og:description" content="Step through a small satellite scheduler, beside the code that runs.">
+<meta property="og:url" content="https://npinkam.github.io/how.html">
+<meta property="og:image" content="https://npinkam.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="vendor/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page/how.js"></script>
+</head>
+<body>
+<header><b><a href="index.html">Nantawat Pinkam</a></b><a href="index.html#work">Work</a><a href="how.html" aria-current="page">How it works</a><a href="https://github.com/npinkam">GitHub</a><a href="https://www.linkedin.com/in/nantawat-pinkam-48709467">LinkedIn</a></header>
+<main class="how">
+  <h1></h1>
+  <p id="what">A satellite takes one picture at a time, and its memory and battery are limited. The scheduler decides which picture goes when.</p>
+  <p id="story"></p>
+  <div id="queue" role="group" aria-label="Follow a picture"></div>
+  <div class="bar"><span><button id="next">Next chance</button><button id="back">Back</button><button id="reset">Reset</button></span><b id="when"></b><p id="said" aria-live="polite"></p></div>
+  <div id="plan">
+    <div id="chart"><div id="names"></div><div id="lanes"><svg role="img" aria-label="The satellite’s plan at this point: station passes, uplinks, captures, downlinks, deletions, memory and battery"></svg></div></div>
+  </div>
+  <p id="intro">Step through the chances, switch a station pass off in the chart, or change a limit beside the code. <button>See the steps of each task</button></p>
+  <div id="code"></div>
+</main>
+<footer>The code above is read from the file that runs on this page. All of it:
+  <a href="engine/scheduler.js">scheduler.js</a>, <a href="engine/battery.js">battery.js</a>, <a href="engine/orbit.js">orbit.js</a>, <a href="engine/templates.js">templates.js</a>, and <a href="test/check.js">check.js</a>, which checks each rule again without the scheduler.
+</footer>
+</body>
+</html>
