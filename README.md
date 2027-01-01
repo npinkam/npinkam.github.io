@@ -60,6 +60,10 @@ npm run vendor
 - The coastlines are from [Natural Earth](https://www.naturalearthdata.com).
 - The font is [Albert Sans](https://fonts.google.com/specimen/Albert+Sans).
 
+## Visitor count
+
+The online pages count visits with [GoatCounter](https://www.goatcounter.com), which uses no cookies. Local pages aren't counted. In a copy of this site, remove the `data-goatcounter` script from `index.html` and `how.html`, or use your own account.
+
 ## License
 
 The code is under the [MIT license](LICENSE). Three.js and the font keep their own licenses, which are in `vendor/`.
