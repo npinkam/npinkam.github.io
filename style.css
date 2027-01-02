@@ -148,7 +148,7 @@ button.place.on b { text-decoration: underline; text-underline-offset: 3px; }
   #education div { grid-template-columns: repeat(3, 1fr); }
 }
 .cards small { display: block; font-size: 15px; opacity: .85; }
-.cards a { display: inline-block; margin-top: 8px; }
+.cards a { display: inline-block; margin: 8px 16px 0 0; }
 footer { padding: 24px var(--edge) 36px; }
 
 @media (max-width: 900px) {
